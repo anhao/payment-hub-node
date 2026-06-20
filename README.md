@@ -1,6 +1,6 @@
 # Payment Hub Node.js SDK
 
-npm 包名：`@anhao/payment-hub`
+npm 包名：`@alone88/payment-hub`
 
 开源仓库：`https://github.com/anhao/payment-hub-node`
 
@@ -9,7 +9,7 @@ npm 包名：`@anhao/payment-hub`
 ## 安装
 
 ```bash
-npm install @anhao/payment-hub
+npm install @alone88/payment-hub
 ```
 
 本仓库内开发测试：
@@ -21,7 +21,7 @@ npm test
 ## 创建收银台支付
 
 ```js
-import { PaymentHubClient, wechatPayContext } from '@anhao/payment-hub';
+import { PaymentHubClient, wechatPayContext } from '@alone88/payment-hub';
 
 const client = new PaymentHubClient({
   baseUrl: 'https://payhub.alapi.cn',
@@ -48,7 +48,7 @@ console.log(response.data.payment_url);
 CommonJS 也支持：
 
 ```js
-const { PaymentHubClient } = require('@anhao/payment-hub');
+const { PaymentHubClient } = require('@alone88/payment-hub');
 ```
 
 `wechatPayContext()` 会生成 `extra.pay_context.wechat`，Hub 会用其中的 `appid` 过滤支付账户，并在微信 JSAPI / 小程序下单时传递 `openid`。
@@ -69,7 +69,7 @@ const refund = await client.createRefund({
 ## Webhook 验签
 
 ```js
-const { verifyWebhookSignature } = require('@anhao/payment-hub');
+const { verifyWebhookSignature } = require('@alone88/payment-hub');
 
 const ok = verifyWebhookSignature(req.headers, rawBody, 'your_app_secret');
 if (!ok) {
@@ -86,7 +86,7 @@ res.end(JSON.stringify({ code: 0 }));
 ## 支付完成跳转验签
 
 ```js
-import { verifyReturnUrl } from '@anhao/payment-hub';
+import { verifyReturnUrl } from '@alone88/payment-hub';
 
 const query = Object.fromEntries(new URL(req.url, 'https://merchant.example').searchParams);
 
