@@ -1,0 +1,34 @@
+{
+  "name": "@anhao/payment-hub",
+  "version": "0.1.0",
+  "description": "Payment Hub Node.js SDK",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/anhao/payment-hub-node#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anhao/payment-hub-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anhao/payment-hub-node/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
