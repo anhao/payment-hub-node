@@ -1,0 +1,53 @@
+name: Publish to npm
+
+# 推送 v* 格式的 tag（如 v0.1.0）时自动发布到 npm。
+# 配合 sdks/scripts/publish.sh -t <version> 使用：
+#   脚本同步代码并推送 GitHub tag → 本 workflow 接管 npm 发布。
+#
+# 前置：在仓库 Settings → Secrets and variables → Actions 配置 NPM_TOKEN。
+on:
+  push:
+    tags:
+      - 'v*'
+
+# 同一个 tag 重复触发时，取消旧的运行。
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: true
+
+# 发布是不可逆操作，限制 token 最小权限。
+permissions:
+  contents: read
+  id-token: write  # npm provenance 需要
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+          cache: npm
+
+      - name: Run tests
+        run: node --test
+
+      - name: Verify package contents
+        run: npm pack --dry-run
+
+      # 从 GitHub tag 名（v0.1.0）提取纯版本号写回 package.json，
+      # 保证 npm 上版本与 GitHub tag 严格一致。
+      - name: Set version from tag
+        run: npm version --no-git-tag-version --allow-same-version "${GITHUB_REF_NAME#v}"
+
+      - name: Publish
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
